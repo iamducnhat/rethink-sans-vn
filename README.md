@@ -1,62 +1,68 @@
 # Rethink Sans VN 1.302
 
-Kho này phát hành mã dựng và kiểm tra cho Rethink Sans VN 1.302 theo giấy phép MIT. Để tạo 10 tệp TTF, bạn cung cấp font TTF nguồn của Rethink Sans cùng bộ SVN-Poppins mà bạn có quyền sử dụng phù hợp. Script dựng 5 độ đậm, mỗi độ đậm có kiểu đứng và kiểu nghiêng. Kết quả được lưu ở thư mục bạn chọn qua đối số --output-dir.
+![Bưu thiếp với ba kiểu chữ Rethink Sans VN. Gửi từ Hà Nội. Cơn mưa vừa dứt. Ngoài ngõ vẫn thơm mùi đất ướt.](docs/hanoi.jpg)
 
-## Dùng mã nguồn
+Build and test Vietnamese accents for five weights of Rethink Sans, each with a matching italic. Bring your own Rethink Sans and licensed SVN-Poppins files. This repository includes the build tools and a type specimen.
 
-### 1. Lấy đúng nguồn Rethink Sans
+## Hướng dẫn dựng font
 
-Mã dựng dùng Rethink Sans tại commit 4cc429620de29698ac28865d80324e0de354ea8f.
+Rethink Sans VN giữ nét chữ và độ rộng của chữ cái gốc, rồi ghép dấu tiếng Việt từ SVN-Poppins. Bưu thiếp dùng ba kiểu chữ theo thứ tự ExtraBold, SemiBold Italic và Regular.
 
-    git clone https://github.com/hans-thiessen/Rethink-Sans.git ../Rethink-Sans
-    git -C ../Rethink-Sans checkout 4cc429620de29698ac28865d80324e0de354ea8f
+### 1. Chuẩn bị hai bộ chữ
 
-Các font TTF nguồn nằm trong Rethink-Sans/fonts/ttf/.
+Từ thư mục gốc của kho, lấy đúng [phiên bản Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans/tree/4cc429620de29698ac28865d80324e0de354ea8f) dùng cho bản 1.302.
 
-### 2. Chuẩn bị SVN-Poppins
+```bash
+git clone https://github.com/hans-thiessen/Rethink-Sans.git ../Rethink-Sans
+git -C ../Rethink-Sans checkout 4cc429620de29698ac28865d80324e0de354ea8f
+```
 
-Lấy hợp pháp 10 tệp TTF SVN-Poppins có đúng tên sau, rồi đặt chúng vào một thư mục riêng:
+Đặt 10 tệp TTF của [SVN-Poppins](https://www.svnfont.com/viet-hoa-svn-poppins-18-fonts/) mà bạn có quyền sử dụng vào `../licensed-fonts/SVN-Poppins`. Nếu dùng thư mục khác, thay đường dẫn sau `--donor-dir` ở bước 2.
 
-- SVN-Poppins-Regular.ttf
-- SVN-Poppins-Medium.ttf
-- SVN-Poppins-SemiBold.ttf
-- SVN-Poppins-Bold.ttf
-- SVN-Poppins-ExtraBold.ttf
-- SVN-Poppins-Italic.ttf
-- SVN-Poppins-MediumItalic.ttf
-- SVN-Poppins-SemiBoldItalic.ttf
-- SVN-Poppins-BoldItalic.ttf
-- SVN-Poppins-ExtraBoldItalic.ttf
+<details>
+<summary>Xem tên 10 tệp đầu vào</summary>
 
-Các mã SHA-256 của 10 tệp donor dùng để dựng bản mẫu 1.302 nằm trong SHA256SUMS.SVN-Poppins. Danh sách này nhận diện các tệp nguồn; quyền sử dụng đi kèm điều khoản của bộ font donor.
+| Độ đậm | Đứng | Nghiêng |
+| --- | --- | --- |
+| 400 | `SVN-Poppins-Regular.ttf` | `SVN-Poppins-Italic.ttf` |
+| 500 | `SVN-Poppins-Medium.ttf` | `SVN-Poppins-MediumItalic.ttf` |
+| 600 | `SVN-Poppins-SemiBold.ttf` | `SVN-Poppins-SemiBoldItalic.ttf` |
+| 700 | `SVN-Poppins-Bold.ttf` | `SVN-Poppins-BoldItalic.ttf` |
+| 800 | `SVN-Poppins-ExtraBold.ttf` | `SVN-Poppins-ExtraBoldItalic.ttf` |
 
-### 3. Cài thư viện và dựng
+Đối chiếu [mã SHA-256](SHA256SUMS.SVN-Poppins) nếu bạn muốn dùng đúng 10 tệp đã dựng bản mẫu 1.302.
 
-Python 3.11 trở lên được yêu cầu theo metadata của các thư viện đã ghim. Bản dựng này đã chạy với Python 3.14.3. Từ thư mục gốc của kho:
+</details>
 
-    python3 -m venv .venv
-    . .venv/bin/activate
-    python -m pip install -r requirements.txt
-    python build.py --base-dir ../Rethink-Sans/fonts/ttf --donor-dir ../licensed-fonts/SVN-Poppins --output-dir dist/1.302
+### 2. Dựng 10 kiểu chữ
 
-Thay đường dẫn licensed-fonts/SVN-Poppins bằng thư mục bạn đã chuẩn bị.
+Dùng Python 3.11 trở lên. Các lệnh dưới đây chạy trong Bash hoặc Zsh.
 
-### 4. Kiểm tra kết quả
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python build.py \
+  --base-dir ../Rethink-Sans/fonts/ttf \
+  --donor-dir ../licensed-fonts/SVN-Poppins \
+  --output-dir dist/1.302
+```
 
-    python verify.py --source-dir ../Rethink-Sans/fonts/ttf --package-dir dist/1.302
+### 3. Kiểm tra dấu và khoảng cách
 
-Bộ kiểm tra so các glyph và độ rộng chữ gốc, độ phủ nguyên âm tiếng Việt, cùng khả năng dựng Unicode NFC và NFD bằng HarfBuzz.
+```bash
+python verify.py \
+  --source-dir ../Rethink-Sans/fonts/ttf \
+  --package-dir dist/1.302
+```
 
-## Nội dung và giấy phép
+Với mỗi kiểu chữ, [bộ kiểm tra](verify.py) đối chiếu đường nét và độ rộng của chữ gốc, kiểm tra 146 ký tự tiếng Việt, rồi dùng HarfBuzz để thử cả chữ dựng sẵn (NFC) và chữ ghép từ nhiều mã Unicode (NFD).
 
-- Ba script build.py, donor.py, verify.py và tài liệu do dự án này viết được cấp phép theo MIT tại LICENSE. MIT áp dụng cho mã nguồn trong kho.
-- Rethink Sans là font OFL 1.1. Bản OFL của nguồn gốc được lưu tại OFL-Rethink-Sans.txt. Mã nguồn gốc và phiên bản được ghim ở liên kết trong phần trên.
-- SVN-Poppins là bộ Việt hóa của STYLEno.1 Fonts từ Poppins của Indian Type Foundry. Trang STYLEno.1 ghi SVN-Poppins là font trả phí. Điều khoản hiện được đăng trên trang của họ giới hạn font Việt hóa vào mục đích cá nhân, học tập, trải nghiệm, nghiên cứu và phi thương mại. Kho này phát hành script và tài liệu. Bạn cung cấp các tệp SVN-Poppins riêng khi dựng.
-- Quyền sử dụng các tệp font dựng ra phụ thuộc vào font gốc Rethink Sans và bộ SVN-Poppins bạn cung cấp. MIT của script không cấp quyền phân phối hay sử dụng thương mại các glyph thuộc font nguồn. Hãy xin xác nhận của chủ thể quyền liên quan trước khi công khai hoặc dùng thương mại các tệp kết quả.
+Khi tất cả đều đạt, dòng cuối sẽ là `10/10 styles passed`. Mười tệp TTF nằm trong `dist/1.302/`.
 
-## Nguồn tham khảo
+## Nguồn và quyền sử dụng
 
-- [Rethink Sans và giấy phép tại GitHub](https://github.com/hans-thiessen/Rethink-Sans/tree/4cc429620de29698ac28865d80324e0de354ea8f)
-- [Trang SVN-Poppins của STYLEno.1 Fonts](https://www.svnfont.com/viet-hoa-svn-poppins-18-fonts/)
-- [Điều khoản và giấy phép STYLEno.1 Fonts](https://www.svnfont.com/dieu-khoan-va-giay-phep-su-dung-license/)
-- [Poppins của Indian Type Foundry](https://github.com/itfoundry/Poppins)
+- [MIT](LICENSE) áp dụng cho mã và tài liệu do dự án viết. Kho này không kèm tệp font.
+- Rethink Sans dùng [SIL Open Font License 1.1](OFL-Rethink-Sans.txt).
+- SVN-Poppins là bản Việt hóa có thu phí của STYLEno.1 Fonts, dựa trên [Poppins của Indian Type Foundry](https://github.com/itfoundry/Poppins). Xem [điều khoản của STYLEno.1 Fonts](https://www.svnfont.com/dieu-khoan-va-giay-phep-su-dung-license/) về phạm vi sử dụng cá nhân, học tập và nghiên cứu phi thương mại.
+- Quyền sử dụng font dựng ra phụ thuộc vào điều khoản của cả hai bộ chữ nguồn. Giấy phép MIT của mã không cấp quyền phân phối các tệp font hoặc khai thác thương mại phần chữ nguồn. Hãy xác nhận quyền sử dụng với bên giữ quyền trước khi phát hành hoặc dùng cho mục đích thương mại.
