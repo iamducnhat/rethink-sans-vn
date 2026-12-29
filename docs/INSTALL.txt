@@ -1,0 +1,35 @@
+Rethink Sans VN 2.0
+
+Gõ thử
+Mở Try-Rethink-Sans-VN.html bằng trình duyệt. Bấm vào dòng chữ trên bưu thiếp,
+gõ câu của bạn rồi kéo thanh chỉnh độ đậm. Bạn có thể dùng khi mất mạng.
+
+Cài trên máy
+• Nếu ứng dụng hỗ trợ font biến thiên, cài hai tệp TTF trong variable.
+  Chọn “Rethink Sans VN 2 VF” và kéo độ đậm từ 400 đến 800.
+• Nếu cần chọn từng kiểu, cài các tệp TTF trong static.
+  Chọn “Rethink Sans VN 2”. Bản 1.302 đã cài vẫn dùng được.
+
+Dùng trên web
+Chép thư mục web và OFL.txt lên trang của bạn. Dùng một trong hai tệp CSS.
+Bản gọn rethink-sans-vn-vi.css phù hợp với tiếng Việt và tiếng Anh.
+Bản rethink-sans-vn.css có đủ bộ ký tự. Cả hai dùng tên “Rethink Sans VN 2”.
+
+Try the typeface
+Open Try-Rethink-Sans-VN.html in your browser. Click the text on the postcard
+to edit it and drag the weight slider. The tester works offline.
+
+Install
+• In apps with variable font support, install both TTFs in variable.
+  Choose “Rethink Sans VN 2 VF” and set the weight between 400 and 800.
+• For individual weights, install the TTFs in static.
+  Choose “Rethink Sans VN 2”. You can keep an existing 1.302 installation.
+
+Web
+Copy web and OFL.txt to your site. Pick one CSS file. Use rethink-sans-vn-vi.css
+for Vietnamese and English or rethink-sans-vn.css for the full character set.
+Both use the CSS family name “Rethink Sans VN 2”.
+
+The fonts use the SIL Open Font License 1.1. See OFL.txt.
+The tester interface and artwork use the MIT license. See LICENSE-MIT.txt.
+https://github.com/iamducnhat/rethink-sans-vn

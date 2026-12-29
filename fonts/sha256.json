@@ -1,0 +1,18 @@
+{
+  "static/RethinkSansVN2-Bold.ttf": "adbededd424bdffc61c57cd5964fd6d382c3d6fe1b0bb120ce9bcb1a6f86cb8b",
+  "static/RethinkSansVN2-BoldItalic.ttf": "b3e7749ae5615b6743a073df8eaed8f04caf1b5d5e94c9feab4b045e8d70c11c",
+  "static/RethinkSansVN2-ExtraBold.ttf": "736d8d188807f958c5a87885fc29f9e58d9a8fbe5310562597674b80852e84fd",
+  "static/RethinkSansVN2-ExtraBoldItalic.ttf": "338effa88e3df10f4cb303aad4177f6654024e8570e5bc3deac0c941b6385236",
+  "static/RethinkSansVN2-Italic.ttf": "6a14a4e0881e2acd1032ae411e3e6ae3aef1b4ee84a5bcbbc47bc71834bc485e",
+  "static/RethinkSansVN2-Medium.ttf": "ac57a13179814aa625431d48c0496e99ff13a3c1ece867ad4ff8d3ed898e7eab",
+  "static/RethinkSansVN2-MediumItalic.ttf": "df3a59c1c9fad578f9100bcbdd379fe71bf976bb0b81b938cb3cbe94d8a2af1e",
+  "static/RethinkSansVN2-Regular.ttf": "093e685eb69e0b6c2e062081fc012464b119173c39b037b53981ee6675f35cd4",
+  "static/RethinkSansVN2-SemiBold.ttf": "f4d489e08f9737e3798ff7305ddfc9d272500110a2269016d225283e47cded62",
+  "static/RethinkSansVN2-SemiBoldItalic.ttf": "0f4be7fe31f193bb8d1e2f4525aec8bf75e76e8329ad8a6ead7cd0b113947160",
+  "variable/RethinkSansVN2-Italic[wght].ttf": "4378536550c8a07b8df1619141026370278121b65cc746e5faed1c1b0246d914",
+  "variable/RethinkSansVN2[wght].ttf": "8fef728d3409a867ac8b4c114521d85318fced9a546b9f662a554f8f658a2bc6",
+  "web/RethinkSansVN2-Italic-vi.woff2": "07c938e4686b35f8bca3b0880b833584091e6ac0ecf4480b6a90537e82ad8f46",
+  "web/RethinkSansVN2-Italic[wght].woff2": "575a28ba123b2a786a1dee77ff66200a495506629a40b870a55eef441cffd4e6",
+  "web/RethinkSansVN2-vi.woff2": "a05a6aad1932765cf9740a9a79c72c4d8aa01a925969fa754aab972f991988ce",
+  "web/RethinkSansVN2[wght].woff2": "37a935d1826cc0ce541a0c3cf268d932471df63df3ccacb0ef843915c31288a2"
+}

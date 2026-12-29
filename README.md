@@ -1,68 +1,42 @@
-# Rethink Sans VN 1.302
+# Rethink Sans VN 2.0
 
-![Bưu thiếp với ba kiểu chữ Rethink Sans VN. Gửi từ Hà Nội. Cơn mưa vừa dứt. Ngoài ngõ vẫn thơm mùi đất ướt.](docs/hanoi.jpg)
+[Tiếng Việt](README.vi.md) · [Download the fonts](https://github.com/iamducnhat/rethink-sans-vn/releases/download/v2.000/Rethink-Sans-VN-2.0.zip) · [Download the type tester](https://github.com/iamducnhat/rethink-sans-vn/releases/download/v2.000/Try-Rethink-Sans-VN.html)
 
-Build and test Vietnamese accents for five weights of Rethink Sans, each with a matching italic. Bring your own Rethink Sans and licensed SVN-Poppins files. This repository includes the build tools and a type specimen.
+![Hà Nội postcard set in Rethink Sans VN 2. Gửi từ Hà Nội. Cậu còn nhớ chỗ này chứ? Đứng từ đây vẫn nghe rõ tiếng tàu.](docs/long-bien.png)
 
-## Hướng dẫn dựng font
+I wanted Vietnamese text to keep the rhythm of Rethink Sans. The hard part was finding room for two marks above a small letter, especially in bold italics. Try typing **tưởng tượng**, **những chiếc thuyền** and **Ở LẠI MỘT ĐÊM** in the [offline tester](https://github.com/iamducnhat/rethink-sans-vn/releases/download/v2.000/Try-Rethink-Sans-VN.html). The sentence on the postcard is editable.
 
-Rethink Sans VN giữ nét chữ và độ rộng của chữ cái gốc, rồi ghép dấu tiếng Việt từ SVN-Poppins. Bưu thiếp dùng ba kiểu chữ theo thứ tự ExtraBold, SemiBold Italic và Regular.
+I drew the Vietnamese marks for this version and kept the original Latin letterforms and widths. Both precomposed characters and combinations of a letter and its marks work. Version 2 also has a đồng sign (₫).
 
-### 1. Chuẩn bị hai bộ chữ
+## On your computer
 
-Từ thư mục gốc của kho, lấy đúng [phiên bản Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans/tree/4cc429620de29698ac28865d80324e0de354ea8f) dùng cho bản 1.302.
+Download and unzip the [font package](https://github.com/iamducnhat/rethink-sans-vn/releases/latest). Pick the format your app supports.
 
-```bash
-git clone https://github.com/hans-thiessen/Rethink-Sans.git ../Rethink-Sans
-git -C ../Rethink-Sans checkout 4cc429620de29698ac28865d80324e0de354ea8f
-```
-
-Đặt 10 tệp TTF của [SVN-Poppins](https://www.svnfont.com/viet-hoa-svn-poppins-18-fonts/) mà bạn có quyền sử dụng vào `../licensed-fonts/SVN-Poppins`. Nếu dùng thư mục khác, thay đường dẫn sau `--donor-dir` ở bước 2.
-
-<details>
-<summary>Xem tên 10 tệp đầu vào</summary>
-
-| Độ đậm | Đứng | Nghiêng |
+| Folder | Family in your font menu | Weights |
 | --- | --- | --- |
-| 400 | `SVN-Poppins-Regular.ttf` | `SVN-Poppins-Italic.ttf` |
-| 500 | `SVN-Poppins-Medium.ttf` | `SVN-Poppins-MediumItalic.ttf` |
-| 600 | `SVN-Poppins-SemiBold.ttf` | `SVN-Poppins-SemiBoldItalic.ttf` |
-| 700 | `SVN-Poppins-Bold.ttf` | `SVN-Poppins-BoldItalic.ttf` |
-| 800 | `SVN-Poppins-ExtraBold.ttf` | `SVN-Poppins-ExtraBoldItalic.ttf` |
+| [variable](fonts/variable) | Rethink Sans VN 2 VF | Any value between 400 and 800, upright and italic |
+| [static](fonts/static) | Rethink Sans VN 2 | Regular, Medium, SemiBold, Bold and ExtraBold, each with an italic |
 
-Đối chiếu [mã SHA-256](SHA256SUMS.SVN-Poppins) nếu bạn muốn dùng đúng 10 tệp đã dựng bản mẫu 1.302.
+Open the TTF files and choose **Install**. If you already have version 1.302, you can keep it. The new names let existing documents use their original fonts.
 
-</details>
+## On the web
 
-### 2. Dựng 10 kiểu chữ
+Copy [web](fonts/web) and [OFL.txt](OFL.txt) to your site. Load one stylesheet. The compact version covers Vietnamese, English, Latin-1 letters and common punctuation. Use `rethink-sans-vn.css` for the full character set.
 
-Dùng Python 3.11 trở lên. Các lệnh dưới đây chạy trong Bash hoặc Zsh.
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python build.py \
-  --base-dir ../Rethink-Sans/fonts/ttf \
-  --donor-dir ../licensed-fonts/SVN-Poppins \
-  --output-dir dist/1.302
+```html
+<link rel="stylesheet" href="/web/rethink-sans-vn-vi.css">
+<style>
+  body { font: 400 1rem/1.5 "Rethink Sans VN 2", system-ui, sans-serif; }
+  h1 { font-size: 2rem; font-weight: 730; line-height: 1.3; }
+</style>
 ```
 
-### 3. Kiểm tra dấu và khoảng cách
+Each stylesheet uses one variable WOFF2 file for upright text and one for italics. Leave space above uppercase accents when you set line height or clip text.
 
-```bash
-python verify.py \
-  --source-dir ../Rethink-Sans/fonts/ttf \
-  --package-dir dist/1.302
-```
+## Sources and license
 
-Với mỗi kiểu chữ, [bộ kiểm tra](verify.py) đối chiếu đường nét và độ rộng của chữ gốc, kiểm tra 146 ký tự tiếng Việt, rồi dùng HarfBuzz để thử cả chữ dựng sẵn (NFC) và chữ ghép từ nhiều mã Unicode (NFD).
+The [build notes](docs/BUILD.md) cover the source revision, checks and test results. All inputs ship in this repository. You can build 2.0 without any fonts installed on your machine.
 
-Khi tất cả đều đạt, dòng cuối sẽ là `10/10 styles passed`. Mười tệp TTF nằm trong `dist/1.302/`.
-
-## Nguồn và quyền sử dụng
-
-- [MIT](LICENSE) áp dụng cho mã và tài liệu do dự án viết. Kho này không kèm tệp font.
-- Rethink Sans dùng [SIL Open Font License 1.1](OFL-Rethink-Sans.txt).
-- SVN-Poppins là bản Việt hóa có thu phí của STYLEno.1 Fonts, dựa trên [Poppins của Indian Type Foundry](https://github.com/itfoundry/Poppins). Xem [điều khoản của STYLEno.1 Fonts](https://www.svnfont.com/dieu-khoan-va-giay-phep-su-dung-license/) về phạm vi sử dụng cá nhân, học tập và nghiên cứu phi thương mại.
-- Quyền sử dụng font dựng ra phụ thuộc vào điều khoản của cả hai bộ chữ nguồn. Giấy phép MIT của mã không cấp quyền phân phối các tệp font hoặc khai thác thương mại phần chữ nguồn. Hãy xác nhận quyền sử dụng với bên giữ quyền trước khi phát hành hoặc dùng cho mục đích thương mại.
+- [Rethink Sans](https://github.com/hans-thiessen/Rethink-Sans/tree/4cc429620de29698ac28865d80324e0de354ea8f) by the Rethink Sans Project Authors, with Vietnamese additions by Nguyen Duc Nhat. The fonts and new outline definitions in [letters.py](scripts/letters.py) use the [SIL Open Font License 1.1](OFL.txt). Include the license and copyright notices when redistributing the fonts.
+- The other build and testing tools, the tester interface and original postcard artwork use the [MIT license](scripts/LICENSE-MIT.txt).
+- The [1.302 source](https://github.com/iamducnhat/rethink-sans-vn/tree/v1.302) and [earlier postcard](docs/hanoi.jpg) are still available. The old build required a separate font for marks. Those files and outlines are absent from the 2.0 build.

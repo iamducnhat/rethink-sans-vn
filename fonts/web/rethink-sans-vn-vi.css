@@ -1,0 +1,16 @@
+/* Rethink Sans VN 2.000 · SIL Open Font License 1.1 · See OFL.txt */
+@font-face {
+  font-family: "Rethink Sans VN 2";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./RethinkSansVN2-vi.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Rethink Sans VN 2";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./RethinkSansVN2-Italic-vi.woff2") format("woff2");
+}

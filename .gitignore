@@ -3,3 +3,7 @@ __pycache__/
 *.py[cod]
 dist/
 local-fonts/
+
+.ruff_cache/
+.DS_Store
+.work/

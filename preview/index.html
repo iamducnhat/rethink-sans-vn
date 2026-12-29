@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Rethink Sans VN 2.0 · Gõ thử</title>
+<style>
+@font-face{font-family:Postcard;src:url(data:font/woff2;base64,@@UPRIGHT@@) format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:Postcard;src:url(data:font/woff2;base64,@@ITALIC@@) format('woff2');font-style:italic;font-weight:400 800;font-display:swap}
+@@CSS@@
+</style>
+</head>
+<body>
+<div class="edge"></div>
+<header class="bound">
+  <h1><svg viewBox="0 0 50 41" width="35" aria-hidden="true"><path fill="currentColor" d="M1 20 49 0 37 38 24 28 14 36 13 24Z"/><path d="M13 24 49 0 24 28 16 37" fill="none" stroke="var(--paper)" stroke-width="2"/></svg>Rethink Sans VN <sup>2.0</sup></h1>
+  <nav aria-label="Xem mẫu">
+    <a href="#go" aria-current="page">Gõ thử</a>
+@@COMPARE_LINK@@
+    <a href="#bang">Bảng chữ</a>
+  </nav>
+  <button id="light" class="icon" title="Đổi màu giấy" aria-label="Nền tối" aria-pressed="false"><svg aria-hidden="true" width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+</header>
+
+<main class="bound">
+<section id="go" aria-label="Gõ thử tiếng Việt">
+  <div class="presets row">
+    <div id="choices" class="choices" role="group" aria-label="Câu mẫu">
+      <button aria-pressed="true">Bưu thiếp</button>
+      <button aria-pressed="false">Dấu kép</button>
+      <button aria-pressed="false">Giao diện</button>
+      <button aria-pressed="false">Đoạn văn</button>
+    </div>
+    <button id="reset" class="textbutton" title="Khôi phục mẫu hiện tại"><svg aria-hidden="true" width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8.2 8.2 0 1 1 2 7M4 5v6h6"/></svg>Đặt lại</button>
+  </div>
+
+  <div id="card" class="card">
+    <div class="copy">
+      <div id="edit" class="editable" contenteditable="plaintext-only" tabindex="0" role="textbox" aria-multiline="true" aria-label="Chữ thử" spellcheck="false" autocapitalize="sentences" data-hint="Gõ một câu ở đây…">Gửi từ Hà Nội</div>
+      <p id="subline">Cậu còn nhớ chỗ này chứ?</p>
+      <p id="lower">Đứng từ đây vẫn nghe rõ tiếng tàu.</p>
+    </div>
+    <div class="stamp" aria-hidden="true">@@STAMP@@</div>
+  </div>
+
+  <div class="controlbar">
+    <div class="slider">
+      <span><label for="weight">Độ đậm</label> <output aria-label="Độ đậm" id="showWeight" for="weight">800</output></span>
+      <input type="range" min="400" max="800" step="1" value="800" id="weight" aria-label="Độ đậm">
+    </div>
+    <div class="slider">
+      <span><label for="size">Cỡ chữ</label> <output aria-label="Cỡ chữ" id="showSize" for="size">96 px</output></span>
+      <input type="range" min="12" max="144" step="1" value="96" id="size" aria-label="Cỡ chữ">
+    </div>
+    <button type="button" class="slant" id="slant" aria-pressed="false"><i aria-hidden="true">Aa</i> Chữ nghiêng</button>
+  </div>
+  <div class="under row"><span>Bấm vào chữ để gõ câu của bạn.</span><span id="caption" aria-live="polite">ExtraBold</span></div>
+
+  <div class="samples">
+    <h2>Cùng một nét chữ</h2>
+    <div class="line"><span>400</span><p style="font-weight:400">Hẹn cậu lúc sáu giờ.</p></div>
+    <div class="line"><span>500</span><p style="font-weight:500">Tớ vừa xuống phố.</p></div>
+    <div class="line"><span>600</span><p style="font-weight:600">Đợi một lát nhé.</p></div>
+    <div class="line"><span>700</span><p style="font-weight:700">Gió ngoài đê thổi mạnh.</p></div>
+    <div class="line"><span>800</span><p style="font-weight:800">Nhớ mang áo ấm.</p></div>
+  </div>
+</section>
+
+@@COMPARE_PANE@@
+
+<section hidden id="bang" aria-label="Bảng chữ tiếng Việt">
+  <div class="intro row"><h2>Bảng chữ tiếng Việt</h2><button class="slant" id="tableItalic" aria-pressed="false"><i aria-hidden="true">Aa</i> Chữ nghiêng</button></div>
+  <div class="row tune">
+   <div class="choices" role="group" aria-label="Kiểu chữ" id="cases"><button aria-pressed="true">Chữ thường</button><button aria-pressed="false">Chữ hoa</button></div>
+   <div class="slider"><span><label for="tableWeight">Độ đậm</label> <output aria-label="Độ đậm bảng chữ" id="tw" for="tableWeight">600</output></span>
+    <input type="range" min="400" max="800" value="600" step="1" id="tableWeight" aria-label="Độ đậm bảng chữ">
+   </div>
+  </div>
+  <table aria-label="Nguyên âm và thanh điệu"><thead><tr><th>Ngang</th><th>Huyền</th><th>Sắc</th><th>Hỏi</th><th>Ngã</th><th>Nặng</th></tr></thead><tbody id="letters"></tbody></table>
+  <div id="more">đ Đ · 0123456789 · 45.000 ₫</div>
+</section>
+</main>
+<footer class="bound">
+  <details><summary>Rethink Sans VN 2.0 · SIL OFL 1.1</summary><pre>@@LICENSE@@
+
+Giao diện và hình minh họa
+@@TESTER_LICENSE@@</pre></details>
+  <span>Nguyen Duc Nhat</span>
+</footer>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

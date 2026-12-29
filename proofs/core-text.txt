@@ -1,0 +1,1 @@
+Core Text | 2990 NFC/NFD comparisons | 13 sizes | 0 errors
